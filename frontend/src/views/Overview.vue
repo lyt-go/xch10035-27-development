@@ -20,7 +20,7 @@
       </thead>
       <tbody>
         <tr v-for="row in moduleRows" :key="row.name">
-          <td>{{ row.name }}</td>
+          <td>{{ MODULE_NAME_MAP[row.name] || row.name }}</td>
           <td>{{ row.created }}</td>
           <td>{{ row.pending }}</td>
           <td>{{ row.abnormal }}</td>
@@ -120,9 +120,9 @@ const MODULE_NAME_MAP: Record<string, string> = {
   'tree_register': '古树登记', 'growth_monitor': '生长监测', 'soil_test': '土壤检测',
   'conserve_plan': '养护方案', 'pest_control': '病虫害防治', 'cavity_detect': '空洞探测',
   'pruning_record': '修剪记录', 'support_install': '支撑加固', 'root_protect': '根系保护',
-  'trunk_measure': '树干测量', 'leaf_analysis': '叶片分析', 'irrigation_log': '灌溉记录',
-  'heritage_sign': '铭牌管理', 'light_condition': '光照条件', 'risk_assess': '风险评估',
-  'fertilizer_plan': '施肥方案', 'surround_env': '周边环境', 'propagation': '繁殖培育',
+  'trunk_measure': '树干测量', 'leaf_analysis': '叶片分析', 'deficiency_recheck': '缺素待复查单',
+  'irrigation_log': '灌溉记录', 'heritage_sign': '铭牌管理', 'light_condition': '光照条件', 'risk_assess': '风险评估',
+  'fertilizer_plan': '施肥方案', 'fertilizer_pickup': '施肥领料', 'surround_env': '周边环境', 'propagation': '繁殖培育',
   'emergency_rescue': '应急救护', 'archive_report': '保护档案',
 }
 

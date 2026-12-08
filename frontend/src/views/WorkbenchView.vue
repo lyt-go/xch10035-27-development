@@ -15,6 +15,12 @@
       </div>
     </header>
 
+    <ScenarioPanel
+      v-if="meta.key === 'deficiency_recheck' || meta.key === 'fertilizer_pickup'"
+      :module-key="meta.key"
+      @changed="reload"
+    />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -96,6 +102,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 
+import ScenarioPanel from '@/components/ScenarioPanel.vue'
 import {
   createEntry,
   downloadEntries,

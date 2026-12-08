@@ -45,10 +45,10 @@ class TestSeedData:
     """验证种子数据结构和内容正确性。"""
 
     def test_modules_all_have_data(self, fresh_client):
-        """所有20个模块都应有种子数据。"""
+        """所有22个模块都应有种子数据（含新增缺素待复查单、施肥领料）。"""
         from app.store import store
         names = store.module_names()
-        assert len(names) == 20, f"应有20个模块，实际 {len(names)}"
+        assert len(names) == 22, f"应有22个模块，实际 {len(names)}"
         for name in names:
             rows = store.rows(name)
             assert len(rows) > 0, f"模块 {name} 应有种子数据"
@@ -364,14 +364,14 @@ class TestAPI:
         assert resp.status_code == 200
         data = resp.json()
         assert data["ok"] is True
-        assert data["modules"] == 20
+        assert data["modules"] == 22
 
     def test_overview_has_all_modules(self, fresh_client):
         """运营概览应包含所有模块的统计信息。"""
         resp = fresh_client.get("/api/overview")
         assert resp.status_code == 200
         data = resp.json()
-        assert len(data["modules"]) == 20
+        assert len(data["modules"]) == 22
         assert len(data["cards"]) == 4
 
     def test_list_entries_with_filters(self, fresh_client):

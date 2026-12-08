@@ -13,6 +13,8 @@ from app.services.support_install import SupportInstallService
 from app.services.root_protect import RootProtectService
 from app.services.trunk_measure import TrunkMeasureService
 from app.services.leaf_analysis import LeafAnalysisService
+from app.services.deficiency_recheck import DeficiencyRecheckService
+from app.services.fertilizer_pickup import FertilizerPickupService
 from app.services.irrigation_log import IrrigationLogService
 from app.services.heritage_sign import HeritageSignService
 from app.services.light_condition import LightConditionService
@@ -35,6 +37,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "root_protect": RootProtectService(),
     "trunk_measure": TrunkMeasureService(),
     "leaf_analysis": LeafAnalysisService(),
+    "deficiency_recheck": DeficiencyRecheckService(),
+    "fertilizer_pickup": FertilizerPickupService(),
     "irrigation_log": IrrigationLogService(),
     "heritage_sign": HeritageSignService(),
     "light_condition": LightConditionService(),
